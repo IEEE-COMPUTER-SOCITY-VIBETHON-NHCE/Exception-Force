@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Placement Intelligence AI',
+  title: 'Placify',
   description: 'AI-powered placement readiness platform for coding, aptitude, and communication practice.',
 }
 

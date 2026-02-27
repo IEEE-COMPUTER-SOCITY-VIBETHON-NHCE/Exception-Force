@@ -31,7 +31,7 @@ export function AppSidebar() {
         </div>
         <div>
           <h1 className="text-sm font-bold tracking-tight text-sidebar-foreground">
-            Placement Intelligence
+            Placify
           </h1>
           <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
             AI Platform
