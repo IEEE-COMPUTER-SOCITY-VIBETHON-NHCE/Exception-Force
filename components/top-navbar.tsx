@@ -1,15 +1,26 @@
 "use client"
 
-import { Bell, Search, Menu } from "lucide-react"
+import { Bell, Search, Menu, LogOut, Flame, Trophy } from "lucide-react"
 import { useAppState } from "@/lib/store"
 import { Badge } from "@/components/ui/badge"
+import { useRouter } from "next/navigation"
 
 interface TopNavbarProps {
   onToggleSidebar?: () => void
 }
 
 export function TopNavbar({ onToggleSidebar }: TopNavbarProps) {
-  const { readinessLevel, overallReadiness } = useAppState()
+  const { readinessLevel, overallReadiness, profile, gamification, signOut } = useAppState()
+  const router = useRouter()
+
+  const handleSignOut = async () => {
+    await signOut()
+    router.push("/auth/login")
+  }
+
+  const initials = profile?.display_name
+    ? profile.display_name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2)
+    : "U"
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/80 px-6 backdrop-blur-xl">
@@ -31,7 +42,22 @@ export function TopNavbar({ onToggleSidebar }: TopNavbarProps) {
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
+        {/* Streak */}
+        {gamification.current_streak > 0 && (
+          <Badge variant="outline" className="gap-1.5 border-chart-5/30 bg-chart-5/10 text-chart-5">
+            <Flame className="size-3" />
+            {gamification.current_streak}d streak
+          </Badge>
+        )}
+
+        {/* Points */}
+        <Badge variant="outline" className="gap-1.5 border-chart-3/30 bg-chart-3/10 text-chart-3">
+          <Trophy className="size-3" />
+          {gamification.total_points} pts
+        </Badge>
+
+        {/* Readiness */}
         <Badge
           variant="outline"
           className="border-primary/30 bg-primary/10 text-primary"
@@ -47,9 +73,18 @@ export function TopNavbar({ onToggleSidebar }: TopNavbarProps) {
           <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-primary" />
         </button>
 
+        {/* User avatar */}
         <div className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-          PI
+          {initials}
         </div>
+
+        <button
+          onClick={handleSignOut}
+          className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/15 hover:text-destructive"
+          aria-label="Sign out"
+        >
+          <LogOut className="size-4" />
+        </button>
       </div>
     </header>
   )
