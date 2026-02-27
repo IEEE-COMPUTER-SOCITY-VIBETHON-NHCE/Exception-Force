@@ -77,7 +77,6 @@ export default function AptitudePage() {
     addAttempt,
     codingScore,
     communicationScore,
-    addPoints,
   } = useAppState()
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [submitted, setSubmitted] = useState(false)

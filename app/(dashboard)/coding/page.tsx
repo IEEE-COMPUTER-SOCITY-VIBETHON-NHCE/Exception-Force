@@ -65,7 +65,7 @@ const LANG_LABELS: Record<LangKey, string> = {
 }
 
 export default function CodingPage() {
-  const { setCodingScore, codingAttempts, setCodingAttempts, codingAccuracy, setCodingAccuracy, addAttempt, aptitudeScore, communicationScore, addPoints } = useAppState()
+  const { setCodingScore, codingAttempts, setCodingAttempts, codingAccuracy, setCodingAccuracy, addAttempt, aptitudeScore, communicationScore } = useAppState()
   const [currentProblem, setCurrentProblem] = useState(0)
   const [language, setLanguage] = useState<LangKey>("javascript")
   const [code, setCode] = useState("")
@@ -129,7 +129,6 @@ export default function CodingPage() {
       const newScore = Math.min(100, Math.round(newAccuracy * 0.9 + Math.min(newAttempts, 20) * 0.5))
       setCodingScore(newScore)
       addAttempt({ coding: newScore, aptitude: aptitudeScore, communication: communicationScore })
-      addPoints(passed ? 25 : 5)
       setIsRunning(false)
     }, 1500)
   }
